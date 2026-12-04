@@ -2,6 +2,10 @@ export const siteConfig = {
   brandName: "Aurelia Baths",
   logoText: "AURELIA",
   tagline: "Crafted for modern living.",
+  currency: {
+    locale: "en-IN",
+    code: "INR",
+  },
   hero: {
     eyebrow: "CRAFTED FOR MODERN LIVING",
     headlineLine1: "THE ART OF",
@@ -34,7 +38,19 @@ export const siteConfig = {
   contact: {
     email: "hello@aureliabaths.com",
     phone: "+91 98765 43210",
+    whatsapp: "+91 98765 43210",
     address: "123 Design District, Mumbai, India",
+  },
+  // googleFormUrl = the form's .../formResponse URL; fields = the entry.XXXXXXX ids
+  enquiry: {
+    googleFormUrl: "",
+    fields: {
+      name: "",
+      phone: "",
+      email: "",
+      product: "",
+      message: "",
+    },
   },
   social: [
     { label: "Instagram", url: "https://instagram.com" },
