@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
+import ImageWithFallback from '@/components/ImageWithFallback'
 import type { Product } from '@/data/products'
 
 interface ProductCardProps {
@@ -14,10 +15,12 @@ export default function ProductCard({ product }: ProductCardProps) {
     >
       {/* Image */}
       <div className="overflow-hidden rounded-lg bg-charcoal-soft/5">
-        <img
+        <ImageWithFallback
           src={product.image}
           alt={product.name}
+          label={product.name}
           className="w-full aspect-[4/5] object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+          fallbackClassName="w-full aspect-[4/5]"
         />
       </div>
 

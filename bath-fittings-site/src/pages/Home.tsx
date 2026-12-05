@@ -7,40 +7,10 @@ import HeroOverlay from '@/components/HeroOverlay'
 import Button from '@/components/Button'
 import SectionHeading from '@/components/SectionHeading'
 import ProductGrid from '@/components/ProductGrid'
+import ImageWithFallback from '@/components/ImageWithFallback'
 import { getFeaturedProducts } from '@/services/productService'
-
-const CATEGORIES = [
-  {
-    name: 'Faucets',
-    slug: 'faucets',
-    image: '/categories/placeholder-1.jpg',
-  },
-  {
-    name: 'Basin Mixers',
-    slug: 'basin-mixers',
-    image: '/categories/placeholder-2.jpg',
-  },
-  {
-    name: 'Showers',
-    slug: 'showers',
-    image: '/categories/placeholder-3.jpg',
-  },
-  {
-    name: 'Bath Fittings',
-    slug: 'bath-fittings',
-    image: '/categories/placeholder-4.jpg',
-  },
-  {
-    name: 'Accessories',
-    slug: 'accessories',
-    image: '/categories/placeholder-5.jpg',
-  },
-  {
-    name: 'Bathroom Collections',
-    slug: 'all',
-    image: '/categories/placeholder-6.jpg',
-  },
-]
+import { categories } from '@/data/categories'
+import { clientAsset } from '@/clients/assets'
 
 const RUNWAY_VH = { desktop: 500, mobile: 400 }
 const OVERLAP_VH = 60
@@ -78,6 +48,8 @@ export default function Home() {
     Math.min(1, Math.max(0, v / endAtRef.current))
   )
   const choreographyProgress = useSpring(rawChoreographyProgress, SCROLL_SPRING)
+
+  const homeCategories = categories.filter((c) => c.slug !== 'all')
 
   return (
     <div className="w-full bg-ivory">
@@ -134,31 +106,41 @@ export default function Home() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10">
-            {CATEGORIES.map((cat) => (
-              <Link
-                key={cat.name}
-                to={cat.slug === 'all' ? '/products' : `/products?category=${encodeURIComponent(cat.slug)}`}
-                className="group block transition-transform duration-300 ease-out hover:-translate-y-1.5"
-              >
-                <div className="relative aspect-[4/3] bg-line/20 overflow-hidden mb-4">
-                  <img
-                    src={cat.image}
-                    alt={cat.name}
-                    className="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
-                    loading="lazy"
-                  />
-                </div>
-                <div className="flex items-center justify-between pt-1">
-                  <h3 className="font-serif text-lg md:text-xl font-medium text-charcoal group-hover:text-bronze transition-colors duration-300">
-                    {cat.name}
-                  </h3>
-                  <ArrowUpRight
-                    size={20}
-                    className="text-metal transition-all duration-300 ease-out group-hover:text-charcoal group-hover:translate-x-1 group-hover:-translate-y-1"
-                  />
-                </div>
-              </Link>
-            ))}
+            {homeCategories.map((cat) => {
+              const imageSrc = cat.image
+                ? cat.image.startsWith('/') || cat.image.startsWith('http')
+                  ? cat.image
+                  : clientAsset(`categories/${cat.image}`)
+                : undefined
+
+              return (
+                <Link
+                  key={cat.slug}
+                  to={`/products?category=${encodeURIComponent(cat.slug)}`}
+                  className="group block transition-transform duration-300 ease-out hover:-translate-y-1.5"
+                >
+                  <div className="relative aspect-[4/3] bg-line/20 overflow-hidden mb-4">
+                    <ImageWithFallback
+                      src={imageSrc}
+                      alt={cat.name}
+                      label={cat.name}
+                      className="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+                      fallbackClassName="w-full h-full"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div className="flex items-center justify-between pt-1">
+                    <h3 className="font-serif text-lg md:text-xl font-medium text-charcoal group-hover:text-bronze transition-colors duration-300">
+                      {cat.name}
+                    </h3>
+                    <ArrowUpRight
+                      size={20}
+                      className="text-metal transition-all duration-300 ease-out group-hover:text-charcoal group-hover:translate-x-1 group-hover:-translate-y-1"
+                    />
+                  </div>
+                </Link>
+              )
+            })}
           </div>
         </div>
       </section>

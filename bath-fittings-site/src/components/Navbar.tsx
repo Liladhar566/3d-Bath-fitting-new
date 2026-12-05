@@ -10,6 +10,8 @@ import {
 import { Menu, X } from 'lucide-react'
 import Button from '@/components/Button'
 import { siteConfig } from '@/config/site'
+import { clientAsset } from '@/clients/assets'
+import type { ClientConfig } from '@/clients/types'
 
 const NAV_LINKS = [
   { to: '/', label: 'Home' },
@@ -32,7 +34,7 @@ const overlayVariants = {
 
 const linkVariants = {
   closed: { opacity: 0, y: 20 },
-  open: { opacity: 1, y: 0, transition: { duration: 0.35, ease: 'easeOut' } },
+  open: { opacity: 1, y: 0, transition: { duration: 0.35, ease: 'easeOut' as const } },
 }
 
 export default function Navbar() {
@@ -90,9 +92,25 @@ export default function Navbar() {
           {/* Logo / Brand */}
           <Link
             to="/"
-            className="font-serif text-xl font-medium tracking-tight text-charcoal"
+            className="font-serif text-xl font-medium tracking-tight text-charcoal flex items-center"
           >
-            {siteConfig.logoText}
+            {(() => {
+              const { logo, brandName } = siteConfig as ClientConfig
+              if (logo.image) {
+                const src =
+                  logo.image.startsWith('/') || logo.image.startsWith('http')
+                    ? logo.image
+                    : clientAsset(logo.image)
+                return (
+                  <img
+                    src={src}
+                    alt={brandName}
+                    className="h-8 w-auto object-contain"
+                  />
+                )
+              }
+              return logo.text
+            })()}
           </Link>
 
           {/* Desktop nav links */}

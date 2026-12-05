@@ -1,20 +1,15 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { siteConfig } from '@/config/site'
+import { categories } from '@/data/categories'
+import { clientAsset } from '@/clients/assets'
+import type { ClientConfig } from '@/clients/types'
 
 const NAV_LINKS = [
   { to: '/', label: 'Home' },
   { to: '/products', label: 'Products' },
   { to: '/about', label: 'About' },
   { to: '/contact', label: 'Contact' },
-] as const
-
-const COLLECTION_LINKS = [
-  { to: '/products?category=faucets', label: 'Faucets' },
-  { to: '/products?category=basin-mixers', label: 'Basin Mixers' },
-  { to: '/products?category=showers', label: 'Showers' },
-  { to: '/products?category=bath-fittings', label: 'Bath Fittings' },
-  { to: '/products?category=accessories', label: 'Accessories' },
 ] as const
 
 function FooterHeading({ children }: { children: string }) {
@@ -35,6 +30,15 @@ function FooterLink({ to, children }: { to: string; children: string }) {
 }
 
 export default function Footer() {
+  const { logo, brandName } = siteConfig as ClientConfig
+  const logoSrc = logo.image
+    ? logo.image.startsWith('/') || logo.image.startsWith('http')
+      ? logo.image
+      : clientAsset(logo.image)
+    : undefined
+
+  const collectionCategories = categories.filter((c) => c.slug !== 'all')
+
   return (
     <motion.footer
       className="bg-charcoal"
@@ -51,9 +55,17 @@ export default function Footer() {
           <div>
             <Link
               to="/"
-              className="font-serif text-xl font-medium text-ivory tracking-tight"
+              className="font-serif text-xl font-medium text-ivory tracking-tight inline-flex items-center"
             >
-              {siteConfig.brandName}
+              {logoSrc ? (
+                <img
+                  src={logoSrc}
+                  alt={brandName}
+                  className="h-8 w-auto object-contain"
+                />
+              ) : (
+                logo.text
+              )}
             </Link>
             <p className="text-sm text-metal mt-3">
               {siteConfig.tagline}
@@ -76,9 +88,12 @@ export default function Footer() {
           <div>
             <FooterHeading>Collections</FooterHeading>
             <ul className="flex flex-col gap-3">
-              {COLLECTION_LINKS.map((link) => (
-                <FooterLink key={link.label} to={link.to}>
-                  {link.label}
+              {collectionCategories.map((cat) => (
+                <FooterLink
+                  key={cat.slug}
+                  to={`/products?category=${encodeURIComponent(cat.slug)}`}
+                >
+                  {cat.name}
                 </FooterLink>
               ))}
             </ul>

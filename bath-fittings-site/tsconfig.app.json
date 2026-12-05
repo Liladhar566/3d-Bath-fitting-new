@@ -26,14 +26,15 @@
     "noFallthroughCasesInSwitch": true,
 
     /* Path aliases */
-    "baseUrl": ".",
     "paths": {
-      "@/components/*": ["src/components/*"],
-      "@/pages/*": ["src/pages/*"],
-      "@/data/*": ["src/data/*"],
-      "@/services/*": ["src/services/*"],
-      "@/assets/*": ["src/assets/*"],
-      "@/config/*": ["src/config/*"]
+      "@client/*": ["./src/clients/demo/*"],
+      "@/clients/*": ["./src/clients/*"],
+      "@/components/*": ["./src/components/*"],
+      "@/pages/*": ["./src/pages/*"],
+      "@/data/*": ["./src/data/*"],
+      "@/services/*": ["./src/services/*"],
+      "@/assets/*": ["./src/assets/*"],
+      "@/config/*": ["./src/config/*"]
     }
   },
   "include": ["src"]

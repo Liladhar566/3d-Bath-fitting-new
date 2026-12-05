@@ -4,12 +4,7 @@ import SectionHeading from '@/components/SectionHeading'
 import Button from '@/components/Button'
 import EnquiryForm from '@/components/EnquiryForm'
 import { siteConfig } from '@/config/site'
-
-const BUSINESS_HOURS = [
-  { day: 'Monday – Friday', hours: '10:00 AM – 7:00 PM' },
-  { day: 'Saturday', hours: '10:00 AM – 5:00 PM' },
-  { day: 'Sunday', hours: 'Closed' },
-]
+import type { ClientConfig } from '@/clients/types'
 
 function ContactItem({
   icon: Icon,
@@ -49,6 +44,9 @@ function ContactItem({
 }
 
 export default function Contact() {
+  const contact = (siteConfig as ClientConfig).contact
+  const waNumber = (contact.whatsapp || contact.phone).replace(/[^0-9]/g, '')
+
   return (
     <div className="w-full bg-ivory pt-32 md:pt-40 pb-[clamp(64px,10vw,120px)]">
       <div className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-16">
@@ -84,19 +82,19 @@ export default function Contact() {
               <ContactItem
                 icon={Mail}
                 label="Email"
-                value={siteConfig.contact.email}
-                href={`mailto:${siteConfig.contact.email}`}
+                value={contact.email}
+                href={`mailto:${contact.email}`}
               />
               <ContactItem
                 icon={Phone}
                 label="Phone"
-                value={siteConfig.contact.phone}
-                href={`tel:${siteConfig.contact.phone.replace(/\s+/g, '')}`}
+                value={contact.phone}
+                href={`tel:${contact.phone.replace(/\s+/g, '')}`}
               />
               <ContactItem
                 icon={MapPin}
                 label="Address"
-                value={siteConfig.contact.address}
+                value={contact.address}
               />
             </div>
 
@@ -110,14 +108,10 @@ export default function Contact() {
                 <p className="type-eyebrow text-metal">Business Hours</p>
               </div>
               <div className="flex flex-col gap-2">
-                {BUSINESS_HOURS.map((item) => (
-                  <div
-                    key={item.day}
-                    className="flex items-center justify-between text-sm"
-                  >
-                    <span className="text-charcoal">{item.day}</span>
-                    <span className="text-metal">{item.hours}</span>
-                  </div>
+                {contact.hours.map((entry) => (
+                  <p key={entry} className="text-sm text-charcoal">
+                    {entry}
+                  </p>
                 ))}
               </div>
             </div>
@@ -125,16 +119,28 @@ export default function Contact() {
             {/* Divider */}
             <div className="h-px bg-line/60" />
 
-            {/* Map placeholder */}
-            <div className="border border-line bg-line/10 aspect-video flex items-center justify-center">
-              <p className="type-eyebrow text-metal">Map</p>
-            </div>
+            {/* Map embed or placeholder */}
+            {contact.mapEmbedUrl ? (
+              <div className="border border-line bg-line/10 aspect-video overflow-hidden">
+                <iframe
+                  src={contact.mapEmbedUrl}
+                  title={`${siteConfig.brandName} location map`}
+                  className="w-full h-full border-0"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
+              </div>
+            ) : (
+              <div className="border border-line bg-line/10 aspect-video flex items-center justify-center">
+                <p className="type-eyebrow text-metal">Map</p>
+              </div>
+            )}
 
             {/* WhatsApp CTA */}
             <div>
               <Button
                 variant="secondary"
-                href="https://wa.me/919876543210"
+                href={`https://wa.me/${waNumber}`}
               >
                 Chat on WhatsApp
               </Button>

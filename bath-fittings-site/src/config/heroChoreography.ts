@@ -30,8 +30,8 @@ export const heroKeyframes: HeroKeyframe[] = [
 ]
 
 /* ====================================================================
-   Hero Stages — scroll-anchored caption blocks (read from siteConfig
-   so copy can be re-skinned per client).
+   Hero Stages — timing stays here; titles and text come from
+   siteConfig.hero.stages so copy can be re-skinned per client.
    ==================================================================== */
 
 export interface HeroStage {
@@ -42,10 +42,17 @@ export interface HeroStage {
   text: string
 }
 
-export const heroStages: HeroStage[] = siteConfig.hero.stages.map((s) => ({
-  start: s.start,
-  end: s.end,
-  index: s.index,
-  title: s.title,
-  text: s.text,
-}))
+const STAGE_TIMINGS = [
+  { index: 1, start: 0.26, end: 0.42 },
+  { index: 2, start: 0.46, end: 0.62 },
+  { index: 3, start: 0.72, end: 0.86 },
+] as const
+
+export const heroStages: HeroStage[] = STAGE_TIMINGS.map((timing, i) => {
+  const stageCopy = siteConfig.hero.stages[i]
+  return {
+    ...timing,
+    title: stageCopy?.title ?? '',
+    text: stageCopy?.text ?? '',
+  }
+})

@@ -1,12 +1,13 @@
-import type { CategoryName } from './categories'
-import type { Product } from './products'
-import { siteConfig } from '@/config/site'
+import type { CategoryName } from '@client/categories'
+import type { Product } from '@/clients/types'
+import { clientAsset } from '@/clients/assets'
+import { siteConfig } from '@client/config'
 
-export type ProductInput = {
+export type ProductInput<TCategory extends string = CategoryName> = {
   name: string
-  category: CategoryName
+  category: TCategory
   price?: number // omitted -> "Price on request"
-  image: string // bare filename -> "/products/<file>"; values starting with "/" or "http" used as-is
+  image: string // bare filename -> "/clients/<id>/products/<file>"; values starting with "/" or "http" used as-is
   gallery?: string[] // same path rule
   description: string
   specs?: Record<string, string>
@@ -25,13 +26,16 @@ function slugify(name: string): string {
 }
 
 function normalizeImagePath(path: string): string {
+  if (!path) return ''
   if (path.startsWith('/') || path.startsWith('http://') || path.startsWith('https://')) {
     return path
   }
-  return `/products/${path}`
+  return clientAsset(`products/${path}`)
 }
 
-export function defineProduct(input: ProductInput): Product {
+export function defineProduct<TCategory extends string = CategoryName>(
+  input: ProductInput<TCategory>
+): Product {
   const slug = input.slug ?? slugify(input.name)
   const id = slug
   const price =

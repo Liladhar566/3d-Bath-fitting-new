@@ -4,6 +4,7 @@ import { motion } from 'framer-motion'
 import { ArrowLeft } from 'lucide-react'
 import Button from '@/components/Button'
 import EnquiryForm from '@/components/EnquiryForm'
+import ImageWithFallback from '@/components/ImageWithFallback'
 import { getProductBySlug } from '@/services/productService'
 
 export default function ProductDetails() {
@@ -64,10 +65,12 @@ export default function ProductDetails() {
               transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1] }}
               className="bg-charcoal-soft/5 overflow-hidden"
             >
-              <img
+              <ImageWithFallback
                 src={product.image}
                 alt={product.name}
+                label={product.name}
                 className="w-full aspect-[4/5] object-cover"
+                fallbackClassName="w-full aspect-[4/5]"
               />
             </motion.div>
 
